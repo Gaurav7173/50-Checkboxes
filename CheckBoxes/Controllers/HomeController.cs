@@ -13,12 +13,43 @@ public class HomeController : Controller
         _logger = logger;
     }
 
-    public IActionResult Index()
+    // public IActionResult Index()
+    // {
+    //     var model = new ViewModel
+    //     {
+    //         AcceptTerms = false,
+    //         Text="I accept the terms"
+
+    //     };
+    //     return View(model);
+    // }
+
+     public IActionResult Index()
     {
         var model = new ViewModel
         {
-            AcceptTerms = false,
-            Text="I accept the terms"
+            checkBoxes = new List<CheckBoxOption>
+            {
+                new CheckBoxOption()
+                {
+                    IsChecked=true,
+                    Text="cricket",
+                    Value="cricket"
+                },
+                new CheckBoxOption()
+                {
+                    IsChecked=false,
+                    Text="football",
+                    Value="football"
+                },
+                new CheckBoxOption()
+                {
+                    IsChecked=false,
+                    Text="hockey",
+                    Value="hockey"
+                }
+                
+            }
 
         };
         return View(model);
@@ -28,12 +59,21 @@ public class HomeController : Controller
    [HttpPost]
 public IActionResult Index(ViewModel data)
 {
-    var value = data.AcceptTerms;
+    // 'sports' will contain the values of selected checkboxes
+    var selected = data.sports ?? new List<string>();
+
+    // Rebuild the model to redisplay checkboxes and preserve checked state
+    var allOptions = new List<CheckBoxOption>
+    {
+        new CheckBoxOption { Text = "cricket", Value = "cricket", IsChecked = selected.Contains("cricket") },
+        new CheckBoxOption { Text = "football", Value = "football", IsChecked = selected.Contains("football") },
+        new CheckBoxOption { Text = "hockey", Value = "hockey", IsChecked = selected.Contains("hockey") }
+    };
 
     var model = new ViewModel
     {
-        AcceptTerms = data.AcceptTerms,
-        Text = "I accept the terms"  // re-populate text for the view
+        checkBoxes = allOptions,
+        sports = selected
     };
 
     return View(model);

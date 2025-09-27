@@ -31,3 +31,4 @@
 /Users/gauravkumar/Documents/Programentor/50 Checkboxes/CheckBoxes/obj/Debug/net6.0/CheckBoxes.pdb
 /Users/gauravkumar/Documents/Programentor/50 Checkboxes/CheckBoxes/obj/Debug/net6.0/CheckBoxes.genruntimeconfig.cache
 /Users/gauravkumar/Documents/Programentor/50 Checkboxes/CheckBoxes/obj/Debug/net6.0/ref/CheckBoxes.dll
+/Users/gauravkumar/Documents/Programentor/50 Checkboxes/CheckBoxes/obj/Debug/net6.0/CheckBoxes.sourcelink.json
